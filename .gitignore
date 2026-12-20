@@ -1,0 +1,20 @@
+# Large upstream binaries (auto-downloaded via install.cmd / src/manager/download-deps.ps1)
+src/agent/*
+libre/*.exe
+libre/*.dll
+libre/*.pdb
+libre/*.xml
+libre/LibreHardwareMonitor.exe.config
+
+# Private local config backup (contains device serial & LAN tokens)
+config/config.backup.json
+
+# Runtime logs & temp files
+*.log
+*.tmp
+*.bak
+*.pdb
+*.user
+~$*
+Thumbs.db
+.DS_Store

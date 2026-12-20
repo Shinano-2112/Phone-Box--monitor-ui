@@ -1,0 +1,839 @@
+/* Razer Chroma Gaming HUD theme (custom build for Samsung Galaxy A21s portrait 20:9).
+   Activates on the default theme (html[data-theme="default"]) so the stock PhoneBox agent
+   drives it out of the box while every other built-in theme stays untouched in Settings.
+   Uses bundled SIL-OFL fonts in fonts/ (no external network requests). */
+
+@font-face { font-family: "PB Term"; src: url("fonts/JetBrainsMono.ttf") format("truetype"); font-weight: 100 800; font-display: swap; }
+@font-face { font-family: "PB Label"; src: url("fonts/ShareTechMono-Regular.ttf") format("truetype"); font-display: swap; }
+
+html[data-theme="default"] {
+  --rz-green: #44d62c;
+  --rz-green-hi: #a9ff98;
+  --rz-green-dim: rgba(68, 214, 44, .28);
+  --rz-green-soft: rgba(68, 214, 44, .12);
+  --rz-cyan: #00e5ff;
+  --rz-violet: #b84dff;
+  --rz-pink: #ff2a9d;
+  --rz-glow: 0 0 8px rgba(68, 214, 44, .42);
+
+  --bg: #050706;
+  --card-rgb: 10, 16, 12;
+  --card-alpha: .90;
+  --card-hi: rgba(20, 34, 24, .94);
+  --line: rgba(68, 214, 44, .30);
+  --text: #eef7ef;
+  --muted: #84a889;
+  --dim: #4c6951;
+
+  --accent: #44d62c;
+  --ambient: 68, 214, 44;
+
+  /* Razer Chroma telemetry spectrum */
+  --cpu: #44d62c;
+  --gpu: #00e5ff;
+  --igpu: #ffb800;
+  --ram: #b84dff;
+  --swap: #d48cff;
+  --disk: #7dff3b;
+  --net: #00ffd5;
+  --up: #ff2a9d;
+  --ping: #44d62c;
+  --cputemp: #ff9e00;
+  --gputemp: #ff4d4d;
+  --hotspot: #ff1e56;
+  --gpupower: #ffe600;
+  --gpuclock: #9b5de5;
+  --cpupower: #84ff33;
+
+  --ok: #44d62c;
+  --warn: #ffbe0b;
+  --err: #ff2a55;
+  --info: #00e5ff;
+
+  --theme-font: "PB Term", "Cascadia Mono", Consolas, monospace;
+}
+
+/* ---------- Razer Chroma RGB top spectrum bar ---------- */
+@keyframes rz-chroma-flow {
+  0%   { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+html[data-theme="default"]::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 70;
+  pointer-events: none;
+  background: linear-gradient(90deg, #44d62c, #00f5d4, #00bbf9, #9b5de5, #f15bb5, #44d62c, #00f5d4, #00bbf9, #9b5de5, #f15bb5, #44d62c);
+  background-size: 200% 100%;
+  box-shadow: 0 1px 10px rgba(68, 214, 44, .55), 0 0 22px rgba(0, 229, 255, .22);
+  animation: rz-chroma-flow 7s linear infinite;
+}
+
+/* ---------- Matte carbon-weave + emerald HUD backdrop ---------- */
+html[data-theme="default"] body::before {
+  display: block;
+  opacity: 1;
+  background:
+    radial-gradient(85% 40% at 50% 0%, rgba(68, 214, 44, .14), transparent 68%),
+    radial-gradient(65% 45% at 100% 100%, rgba(0, 229, 255, .08), transparent 72%),
+    radial-gradient(55% 40% at 0% 90%, rgba(155, 93, 229, .07), transparent 72%),
+    repeating-linear-gradient(
+      45deg,
+      rgba(255, 255, 255, .016) 0 1px,
+      transparent 1px 8px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(68, 214, 44, .018) 0 1px,
+      transparent 1px 8px
+    ),
+    #050706;
+}
+
+/* ---------- Typography ---------- */
+html[data-theme="default"] body,
+html[data-theme="default"] .w,
+html[data-theme="default"] button,
+html[data-theme="default"] input,
+html[data-theme="default"] textarea,
+html[data-theme="default"] select {
+  font-family: var(--w-font, var(--panel-font, "PB Term", "Cascadia Mono", Consolas, monospace));
+}
+
+html[data-theme="default"] .w-title,
+html[data-theme="default"] .t-label,
+html[data-theme="default"] .q-label,
+html[data-theme="default"] .q-plan,
+html[data-theme="default"] .m-app,
+html[data-theme="default"] .s-label,
+html[data-theme="default"] .date,
+html[data-theme="default"] .q-reset,
+html[data-theme="default"] .q-pace,
+html[data-theme="default"] .q-upd {
+  font-family: var(--w-font, var(--panel-font, "PB Label", "PB Term", monospace));
+  letter-spacing: .10em;
+}
+
+html[data-theme="default"] .w-title {
+  text-transform: uppercase;
+  font-weight: 400;
+  color: var(--rz-green);
+}
+html[data-theme="default"] .w:not(.w-push) .w-title::before {
+  content: "//";
+  color: var(--rz-green-hi);
+  opacity: .85;
+  margin-inline-end: 2px;
+  font-size: .92em;
+}
+html[data-theme="default"] .w .w-push .w-title {
+  color: var(--c, var(--rz-green));
+}
+html[data-theme="default"] .t-label {
+  text-transform: uppercase;
+  font-weight: 400;
+}
+html[data-theme="default"] .t-label::before {
+  content: "";
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin-inline-end: 5px;
+  vertical-align: 1.5px;
+  background: currentColor;
+  box-shadow: 0 0 6px currentColor;
+  transform: rotate(45deg);
+}
+
+/* ---------- Stealth angular gaming armor cards ---------- */
+html[data-theme="default"] .w.card:not([data-widget-surface="flat"]):not([data-widget-surface="borderless"]):not([data-widget-surface="glass"]):not(.w-shortcuts):not(.w-processes):not(.w-quotas):not(.w-note):not(.w-image):not(.w-discord-bar):not(.bare-html) {
+  background:
+    linear-gradient(180deg, rgba(68, 214, 44, .065) 0%, rgba(10, 16, 12, 0) 36%),
+    var(--tile-card, rgba(10, 16, 12, .90));
+  border: 1px solid rgba(68, 214, 44, .28);
+  border-top-color: rgba(68, 214, 44, .58);
+  border-radius: 6px;
+  box-shadow:
+    inset 0 1px 0 rgba(169, 255, 152, .14),
+    inset 0 0 18px rgba(68, 214, 44, .04),
+    0 6px 18px -10px rgba(0, 0, 0, .85);
+}
+
+/* Crisp Razer corner ticks on cards and AI quota tiles */
+html[data-theme="default"] .w.card:not([data-widget-surface="flat"]):not([data-widget-surface="borderless"]):not(.w-shortcuts):not(.w-processes):not(.w-quotas):not(.w-note):not(.w-image):not(.w-discord-bar):not(.bare-html)::after,
+html[data-theme="default"] .q-card::after {
+  content: "";
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  bottom: -1px;
+  left: -1px;
+  pointer-events: none;
+  z-index: 3;
+  border-radius: 6px;
+  background:
+    linear-gradient(var(--rz-green), var(--rz-green)) top left / 12px 2px no-repeat,
+    linear-gradient(var(--rz-green), var(--rz-green)) top left / 2px 12px no-repeat,
+    linear-gradient(var(--rz-green), var(--rz-green)) top right / 12px 2px no-repeat,
+    linear-gradient(var(--rz-green), var(--rz-green)) top right / 2px 12px no-repeat,
+    linear-gradient(var(--rz-green), var(--rz-green)) bottom left / 12px 2px no-repeat,
+    linear-gradient(var(--rz-green), var(--rz-green)) bottom left / 2px 12px no-repeat,
+    linear-gradient(var(--rz-green), var(--rz-green)) bottom right / 12px 2px no-repeat,
+    linear-gradient(var(--rz-green), var(--rz-green)) bottom right / 2px 12px no-repeat;
+  opacity: .8;
+}
+
+/* ---------- Clock ---------- */
+html[data-theme="default"] .clock {
+  font-family: var(--w-font, var(--panel-font, "PB Term", monospace));
+  font-weight: 700;
+  letter-spacing: -.04em;
+  color: #f3fff0;
+  text-shadow: 0 0 10px rgba(68, 214, 44, .55), 0 0 26px rgba(68, 214, 44, .22);
+}
+html[data-theme="default"] .clock .hh,
+html[data-theme="default"] .clock .mm {
+  font-weight: 700;
+}
+html[data-theme="default"] .clock .colon {
+  color: var(--rz-green);
+  opacity: 1;
+  text-shadow: 0 0 10px rgba(68, 214, 44, .8);
+}
+html[data-theme="default"] .clock .colon.dim {
+  opacity: .3;
+}
+html[data-theme="default"] .clock .sec,
+html[data-theme="default"] .clock .ap {
+  color: var(--rz-green-hi);
+  text-shadow: 0 0 6px rgba(68, 214, 44, .4);
+}
+html[data-theme="default"] .date {
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+/* ---------- Telemetry stats, charts & gauges ---------- */
+html[data-theme="default"] .w-stat.stat-chip .t-val {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  white-space: normal;
+}
+html[data-theme="default"] .w-stat.stat-chip .t-num {
+  white-space: nowrap;
+  flex: 0 0 auto;
+}
+html[data-theme="default"] .w-stat.stat-chip .t-chip {
+  font-family: var(--w-font, var(--panel-font, "PB Term", monospace));
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: .01em;
+  color: #eef7ef;
+  text-align: right;
+  text-transform: none;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, .95);
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: rgba(68, 214, 44, .09);
+  border: 1px solid rgba(255, 255, 255, .14);
+  border-color: color-mix(in srgb, var(--c, var(--rz-green)) 45%, rgba(255, 255, 255, .12));
+  max-width: 58%;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+@container (max-height: 68px) {
+  html[data-theme="default"] .w-stat.stat-chip .t-chip {
+    font-size: 9.5px;
+    padding: 1px 4px;
+    -webkit-line-clamp: 1;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+}
+html[data-theme="default"] .t-val b {
+  font-weight: 700;
+  letter-spacing: -.03em;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, .92), 0 0 9px rgba(68, 214, 44, .28);
+}
+html[data-theme="default"] .w-stat .t-val,
+html[data-theme="default"] .w-stat .t-sub {
+  text-shadow: 0 1px 8px rgba(0, 0, 0, .95);
+}
+html[data-theme="default"] .w-stat canvas {
+  opacity: .55;
+}
+html[data-theme="default"] .g-dial .bg,
+html[data-theme="default"] .q-dial .bg {
+  stroke: rgba(68, 214, 44, .14);
+}
+html[data-theme="default"] .g-dial .fg,
+html[data-theme="default"] .q-dial .fg {
+  stroke-linecap: butt;
+}
+html[data-theme="default"] .g-val,
+html[data-theme="default"] .q-pct {
+  font-weight: 700;
+  letter-spacing: -.02em;
+  text-shadow: 0 0 8px rgba(68, 214, 44, .32);
+}
+
+/* ---------- Glowing gaming meters & progress bars ---------- */
+html[data-theme="default"] .track {
+  height: 8px;
+  border-radius: 2px;
+  background: rgba(0, 0, 0, .72);
+  border: 1px solid rgba(68, 214, 44, .24);
+  overflow: hidden;
+}
+html[data-theme="default"] .track i {
+  border-radius: 1px;
+  background: linear-gradient(90deg, var(--c, var(--rz-green)), #b4ff9f);
+  background: linear-gradient(90deg, var(--c, var(--rz-green)), color-mix(in srgb, var(--c, var(--rz-green)) 68%, white));
+  box-shadow: 0 0 10px rgba(68, 214, 44, .45);
+}
+html[data-theme="default"] .bar::before {
+  height: 5px;
+  border-radius: 2px;
+  background: rgba(68, 214, 44, .16);
+}
+html[data-theme="default"] .fill {
+  height: 5px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #44d62c, #00e5ff);
+  box-shadow: 0 0 8px rgba(68, 214, 44, .55);
+}
+html[data-theme="default"] .fill::after {
+  width: 11px;
+  height: 11px;
+  top: -3px;
+  border-radius: 2px;
+  background: var(--rz-green-hi);
+  box-shadow: 0 0 8px var(--rz-green);
+}
+
+/* ---------- Razer BlackWidow backlit shortcut keys & deck buttons ---------- */
+html[data-theme="default"] .key {
+  background:
+    linear-gradient(180deg, rgba(68, 214, 44, .09) 0%, rgba(10, 16, 12, .92) 55%, rgba(5, 8, 6, .96) 100%);
+  border: 1px solid rgba(68, 214, 44, .34);
+  border-color: color-mix(in srgb, var(--k, var(--rz-green)) 52%, rgba(68, 214, 44, .28));
+  border-radius: 6px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .10),
+    inset 0 -2px 0 rgba(68, 214, 44, .24),
+    0 4px 12px -6px rgba(0, 0, 0, .9);
+  transition: transform .12s ease, background .12s ease, box-shadow .12s ease;
+}
+html[data-theme="default"] .key .k-label {
+  font-family: var(--w-font, var(--panel-font, "PB Label", monospace));
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: #e6f7e8;
+}
+html[data-theme="default"] .key:active {
+  transform: scale(.95);
+  filter: none;
+  background: var(--rz-green);
+  border-color: var(--rz-green-hi);
+  box-shadow: 0 0 16px rgba(68, 214, 44, .65);
+}
+html[data-theme="default"] .key:active .k-label {
+  color: #040805;
+  text-shadow: none;
+}
+
+/* ---------- Media card ---------- */
+html[data-theme="default"] .art-wrap {
+  border-radius: 5px;
+  border: 1px solid rgba(68, 214, 44, .36);
+  box-shadow: 0 6px 16px -8px rgba(0, 0, 0, .85), 0 0 10px rgba(68, 214, 44, .16);
+}
+html[data-theme="default"] .m-title {
+  color: #f3fff0;
+  font-weight: 700;
+}
+html[data-theme="default"] .ic.play {
+  background: var(--rz-green);
+  color: #040805;
+  border-radius: 6px;
+  box-shadow: 0 0 14px rgba(68, 214, 44, .48);
+}
+html[data-theme="default"] .ic.play:active {
+  background: var(--rz-green-hi);
+  transform: scale(.92);
+}
+
+/* ---------- Processes, AI quotas & sessions ---------- */
+html[data-theme="default"] .w-quotas,
+html[data-theme="default"] .w-shortcuts,
+html[data-theme="default"] .w-processes {
+  background: none;
+  border: 0;
+  box-shadow: none;
+}
+html[data-theme="default"] .q-card,
+html[data-theme="default"] .proc {
+  position: relative;
+  border-radius: 6px;
+  border: 1px solid rgba(68, 214, 44, .26);
+  background:
+    linear-gradient(180deg, rgba(68, 214, 44, .05) 0%, transparent 45%),
+    rgba(10, 16, 12, .90);
+}
+html[data-theme="default"] .q-name {
+  font-family: var(--w-font, var(--panel-font, "PB Label", monospace));
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  color: var(--rz-green-hi);
+}
+html[data-theme="default"] .q-plan {
+  border-radius: 4px;
+  border: 1px solid rgba(68, 214, 44, .34);
+  background: rgba(68, 214, 44, .09);
+  color: var(--rz-green-hi);
+}
+html[data-theme="default"] .sess {
+  border-radius: 5px;
+  border: 1px solid rgba(68, 214, 44, .18);
+  background: rgba(12, 20, 15, .75);
+}
+html[data-theme="default"] .sess.waiting {
+  border-color: rgba(255, 42, 85, .62);
+  background: rgba(255, 42, 85, .14);
+}
+
+/* ---------- Buttons, chips & controls ---------- */
+html[data-theme="default"] .w button.chip,
+html[data-theme="default"] .w .chip-btn,
+html[data-theme="default"] .mini-btn {
+  border-radius: 4px;
+  border: 1px solid rgba(68, 214, 44, .26);
+  background: rgba(68, 214, 44, .08);
+  color: var(--text);
+}
+html[data-theme="default"] input[type="range"] {
+  accent-color: var(--rz-green);
+}
+
+/* ---------- Page dots capsule ---------- */
+html[data-theme="default"] #dots {
+  background: rgba(6, 10, 7, .90);
+  border: 1px solid rgba(68, 214, 44, .34);
+  border-radius: 6px;
+  box-shadow: 0 4px 16px -6px rgba(0, 0, 0, .9), 0 0 10px rgba(68, 214, 44, .18);
+}
+html[data-theme="default"] #dots:not(.pagebar) {
+  bottom: max(6px, env(safe-area-inset-bottom, 0px));
+  padding: 0 6px;
+}
+html[data-theme="default"] #dots .dot {
+  background: transparent;
+  box-shadow: none;
+}
+html[data-theme="default"] #dots i {
+  border-radius: 2px;
+  background: rgba(68, 214, 44, .26);
+}
+html[data-theme="default"] #dots i.on {
+  width: 20px;
+  background: var(--rz-green);
+  box-shadow: 0 0 8px rgba(68, 214, 44, .75);
+}
+html[data-theme="default"] #dots.paused {
+  border-color: var(--warn);
+}
+html[data-theme="default"] #dots.paused i.on {
+  background: var(--warn);
+  box-shadow: 0 0 8px rgba(255, 190, 11, .75);
+}
+
+/* ---------- Overlays & night screen ---------- */
+html[data-theme="default"] .m-player-pick {
+  font-family: var(--w-font, var(--panel-font, "PB Label", monospace));
+  font-size: 9.5px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 5px;
+  border: 1px solid rgba(68, 214, 44, .30);
+  background: rgba(6, 12, 8, .92);
+  color: var(--muted);
+  cursor: pointer;
+  white-space: nowrap;
+  max-width: 140px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+html[data-theme="default"] .m-player-pick.multi {
+  border-color: rgba(68, 214, 44, .68);
+  color: var(--rz-green-hi);
+  box-shadow: 0 0 8px rgba(68, 214, 44, .22);
+}
+html[data-theme="default"] .m-player-pick:active {
+  background: var(--rz-green);
+  color: #050806;
+}
+html[data-theme="default"] .w-media .m-app {
+  padding-right: 110px;
+}
+html[data-theme="default"] .w-media .vol-val.vol-mode-btn {
+  cursor: pointer;
+  min-width: 44px;
+  width: auto;
+  text-align: center;
+  padding: 2px 6px;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, .20);
+  background: rgba(255, 255, 255, .07);
+  color: var(--text);
+  font-family: var(--w-font, var(--panel-font, "PB Label", monospace));
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: .04em;
+  white-space: nowrap;
+  line-height: 1.25;
+}
+html[data-theme="default"] .w-media .vol-val.vol-mode-btn.vol-tab {
+  border-color: rgba(68, 214, 44, .62);
+  background: rgba(68, 214, 44, .16);
+  color: var(--rz-green-hi);
+  box-shadow: 0 0 8px rgba(68, 214, 44, .20);
+}
+html[data-theme="default"] .w-media .vol-val.vol-mode-btn.vol-app {
+  border-color: rgba(0, 229, 255, .58);
+  background: rgba(0, 229, 255, .14);
+  color: #7ef4ff;
+  box-shadow: 0 0 8px rgba(0, 229, 255, .18);
+}
+html[data-theme="default"] .w-media .vol-val.vol-mode-btn:active {
+  background: var(--rz-green);
+  color: #050806;
+}
+html[data-theme="default"] .media-picker-panel {
+  width: min(92vw, 390px);
+}
+html[data-theme="default"] .media-src-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 62vh;
+  overflow-y: auto;
+  margin-top: 8px;
+  padding-right: 2px;
+}
+html[data-theme="default"] .media-src-empty {
+  text-align: center;
+  color: var(--muted);
+  padding: 18px 8px;
+  font-size: 12px;
+}
+html[data-theme="default"] .media-src-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid rgba(68, 214, 44, .24);
+  background: rgba(10, 16, 12, .92);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: border-color .12s ease, background .12s ease;
+}
+html[data-theme="default"] .media-src-item.active {
+  border-color: rgba(68, 214, 44, .82);
+  background: rgba(68, 214, 44, .11);
+  box-shadow: inset 3px 0 0 var(--rz-green), 0 0 12px rgba(68, 214, 44, .20);
+}
+html[data-theme="default"] .media-src-item:active {
+  background: rgba(68, 214, 44, .20);
+}
+html[data-theme="default"] .media-src-thumb {
+  width: 42px;
+  height: 42px;
+  flex: 0 0 42px;
+  border-radius: 5px;
+  border: 1px solid rgba(68, 214, 44, .32);
+  background: rgba(0, 0, 0, .65);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+html[data-theme="default"] .media-src-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+html[data-theme="default"] .media-src-badge {
+  font-family: var(--w-font, var(--panel-font, "PB Label", monospace));
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--rz-green-hi);
+}
+html[data-theme="default"] .media-src-info {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+html[data-theme="default"] .media-src-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+html[data-theme="default"] .media-src-app {
+  font-family: var(--w-font, var(--panel-font, "PB Label", monospace));
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .06em;
+  padding: 1px 5px;
+  border-radius: 3px;
+  background: rgba(68, 214, 44, .14);
+  border: 1px solid rgba(68, 214, 44, .34);
+  color: var(--rz-green-hi);
+}
+html[data-theme="default"] .media-src-state {
+  font-family: var(--w-font, var(--panel-font, "PB Label", monospace));
+  font-size: 9px;
+  color: var(--muted);
+  letter-spacing: .03em;
+}
+html[data-theme="default"] .media-src-state.playing {
+  color: var(--rz-green-hi);
+}
+html[data-theme="default"] .media-src-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #f3fff0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+html[data-theme="default"] .media-src-sub {
+  font-size: 10.5px;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+html[data-theme="default"] .media-src-focus {
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  border-radius: 5px;
+  border: 1px solid rgba(68, 214, 44, .38);
+  background: rgba(6, 12, 8, .92);
+  color: var(--rz-green-hi);
+  font-size: 14px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+html[data-theme="default"] .media-src-focus:active {
+  background: var(--rz-green);
+  color: #050806;
+}
+html[data-theme="default"] .media-hub-hint {
+  margin-top: 10px;
+  font-size: 10.5px;
+  color: var(--muted);
+  text-align: center;
+  line-height: 1.35;
+}
+html[data-theme="default"] .disks .meter.meter-disk,
+html[data-theme="default"] .meter.meter-vram {
+  cursor: pointer;
+  border-radius: 4px;
+  padding: 2px 3px;
+  margin: -2px -3px;
+  transition: background .12s ease;
+  -webkit-touch-callout: none;
+  touch-action: manipulation;
+}
+html[data-theme="default"] .disks .meter.meter-disk:active,
+html[data-theme="default"] .meter.meter-vram:active {
+  background: rgba(68, 214, 44, .18);
+}
+html[data-theme="default"] .session-panel,
+html[data-theme="default"] .session-panel-head {
+  background: #080d0a;
+  border-color: rgba(68, 214, 44, .42);
+  border-radius: 6px;
+}
+html[data-theme="default"] .disk-sheet-track {
+  height: 10px;
+  margin-bottom: 12px;
+}
+html[data-theme="default"] .disk-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+}
+html[data-theme="default"] .disk-btn {
+  flex: 1;
+  padding: 10px 8px;
+  border-radius: 5px;
+  border: 1px solid rgba(68, 214, 44, .34);
+  background: rgba(68, 214, 44, .10);
+  color: var(--text);
+  font-family: var(--w-font, var(--panel-font, "PB Label", monospace));
+  font-size: 11px;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+html[data-theme="default"] .disk-btn.primary {
+  background: var(--rz-green);
+  border-color: var(--rz-green-hi);
+  color: #050806;
+  font-weight: 700;
+}
+html[data-theme="default"] .disk-btn:active {
+  filter: brightness(1.18);
+}
+
+html[data-theme="default"] .toast,
+html[data-theme="default"] #navCard,
+html[data-theme="default"] #navChip,
+html[data-theme="default"] .p-sheet,
+html[data-theme="default"] #offline,
+html[data-theme="default"] .ap-card {
+  background: rgba(8, 12, 9, .95);
+  border: 1px solid rgba(68, 214, 44, .42);
+  border-radius: 6px;
+  box-shadow: 0 0 22px rgba(68, 214, 44, .18), 0 20px 50px rgba(0, 0, 0, .85);
+}
+html[data-theme="default"] #nClock {
+  font-family: var(--w-font, var(--panel-font, "PB Term", monospace));
+  color: var(--rz-green);
+  text-shadow: 0 0 18px rgba(68, 214, 44, .45);
+}
+html[data-theme="default"] #nDate {
+  color: rgba(160, 225, 152, .68);
+  font-family: var(--w-font, var(--panel-font, "PB Label", monospace));
+  letter-spacing: .04em;
+}
+html[data-theme="default"] #nWx {
+  color: rgba(210, 255, 204, .82);
+  font-size: 16px;
+  gap: 6px;
+  margin-top: 10px;
+  opacity: .92;
+}
+html[data-theme="default"] #nWx .nwx-sep {
+  color: rgba(68, 214, 44, .75);
+}
+html[data-theme="default"] #nWx .nwx-temp {
+  color: var(--rz-green-hi);
+  font-weight: 700;
+}
+html[data-theme="default"] .ap-btn {
+  border-radius: 5px;
+}
+
+/* ---------- Portrait 20:9 tuning (Samsung Galaxy A21s: 720x1600 @ 280 dpi = 411x914 CSS px) ---------- */
+@media (orientation: portrait) {
+  html[data-theme="default"] .page {
+    --pad-l: max(10px, env(safe-area-inset-left));
+    --pad-r: max(10px, env(safe-area-inset-right));
+    padding: max(14px, var(--shift-clear-top, 0px)) var(--pad-r)
+      max(34px, var(--shift-clear-bottom, 0px)) var(--pad-l);
+  }
+  html[data-theme="default"] body:not(.dots-hidden):not(.pagebar-docked) .page {
+    padding-bottom: max(36px, var(--shift-clear-bottom, 0px));
+  }
+  html[data-theme="default"] .grid {
+    gap: 8px;
+  }
+  html[data-theme="default"] .w-title {
+    font-size: 10px;
+    letter-spacing: .09em;
+  }
+  html[data-theme="default"] .clock {
+    font-size: clamp(38px, 24cqw, 86px);
+  }
+  html[data-theme="default"] .date {
+    font-size: clamp(11px, 6.2cqh, 15px);
+  }
+  html[data-theme="default"] .t-label {
+    font-size: clamp(10.5px, 12cqh, 12px);
+  }
+  html[data-theme="default"] .w-stat.stat-chip .t-val {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    white-space: normal;
+  }
+  html[data-theme="default"] .w-stat.stat-chip .t-num {
+    white-space: nowrap;
+    flex: 0 0 auto;
+  }
+  html[data-theme="default"] .w-stat.stat-chip .t-chip {
+    font-family: var(--w-font, var(--panel-font, "PB Term", monospace));
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: .01em;
+    color: #eef7ef;
+    text-align: right;
+    text-transform: none;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, .95);
+    padding: 3px 6px;
+    border-radius: 4px;
+    background: rgba(68, 214, 44, .09);
+    border: 1px solid rgba(255, 255, 255, .14);
+    border-color: color-mix(in srgb, var(--c, var(--rz-green)) 45%, rgba(255, 255, 255, .12));
+    max-width: 58%;
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+  html[data-theme="default"] .t-val b {
+    font-size: clamp(20px, 34cqh, 46px);
+  }
+  html[data-theme="default"] .w-stat .t-sub {
+    font-size: clamp(9.5px, 11.5cqh, 11.5px);
+  }
+  html[data-theme="default"] .key .k-label {
+    font-size: clamp(9px, 13cqh, 12px);
+  }
+}
+
+/* ---------- Reduced motion, e-ink & night mode ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="default"]::before {
+    animation: none;
+    background-size: 100% 100%;
+  }
+}
+html[data-theme="default"] body.night::before,
+html[data-theme="default"] body.e-ink::before {
+  display: none;
+}
+html[data-theme="default"].e-ink::before,
+html[data-theme="default"] body.night ~ #night {
+  animation: none;
+}
+html[data-theme="default"] body.e-ink .w.card,
+html[data-theme="default"] body.e-ink .key,
+html[data-theme="default"] body.e-ink #dots,
+html[data-theme="default"] body.e-ink .track i {
+  box-shadow: none;
+}
