@@ -14,7 +14,7 @@ if (-not (Test-Path $agentExe)) {
     $agentUrl = 'https://github.com/ersinkoc/phonebox/releases/download/v0.11.8/PhoneBoxAgent-win-x64.zip'
     Invoke-WebRequest -Uri $agentUrl -OutFile $agentZip -UseBasicParsing
     Expand-Archive -Path $agentZip -DestinationPath $AgentDir -Force
-    Remove-Item (Join-Path $AgentDir '*.pdb') -Force -ErrorAction SilentlyContinue
+    Remove-Item (Join-Path $AgentDir '*.pdb'), (Join-Path $AgentDir 'config.default.linux.json'), (Join-Path $AgentDir 'config.default.macos.json'), (Join-Path $AgentDir 'web.config'), (Join-Path $AgentDir 'aspnetcorev2_inprocess.dll') -Force -ErrorAction SilentlyContinue
     Write-Host 'PhoneBoxAgent downloaded.'
 }
 

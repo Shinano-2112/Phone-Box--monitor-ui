@@ -168,9 +168,8 @@ internal sealed class ControlCenterForm : Form
         var btnTestLock = MakeBtn("🔒 Test khóa 4s", 488, 28, 176, 32, CardBg, RzGreenHi, BorderDim);
         btnTestLock.Click += (s, e) => RunBg("Đang test màn hình khóa đồng hồ (4 giây)...", TestLockScreen4s);
 
-        var btnBackup = MakeBtn("💾 Sao lưu Config", 488, 66, 86, 32, CardBg, TextMain, BorderDim);
+        var btnBackup = MakeBtn("Sao lưu", 488, 66, 86, 32, CardBg, TextMain, BorderDim);
         btnBackup.Font = new Font("Segoe UI", 8f, FontStyle.Bold);
-        btnBackup.Text = "Sao lưu";
         btnBackup.Click += (s, e) => BackupConfig();
 
         var btnRestore = MakeBtn("Khôi phục", 578, 66, 86, 32, CardBg, TextMain, BorderDim);
@@ -522,7 +521,7 @@ internal sealed class ControlCenterForm : Form
 
     private void StopSuiteServices()
     {
-        foreach (var name in new[] { "PhoneBoxAgent", "PhoneBoxHub", "lock-watch" })
+        foreach (var name in new[] { "PhoneBoxAgent", "PhoneBoxHub" })
         {
             foreach (var p in Process.GetProcessesByName(name))
             {

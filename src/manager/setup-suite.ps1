@@ -17,7 +17,6 @@ $ManagerExe = Join-Path $Root 'PhoneBoxRazer.exe'
 $IconFile   = Join-Path $Root 'src\manager\app.ico'
 $DocxFile   = Join-Path $Root 'docs\Huong_Dan_PhoneBox_Razer.docx'
 $UninstCmd  = Join-Path $Root 'uninstall.cmd'
-$ApkFile    = Join-Path $Root 'apk\PhoneBoxRazer-A21s.apk'
 
 $StartMenuRoot = [Environment]::GetFolderPath('Programs')
 $StartupDir    = [Environment]::GetFolderPath('Startup')
@@ -44,10 +43,7 @@ function Remove-IfExists($path) {
 }
 
 function Stop-SuiteProcesses {
-    Get-Process -Name 'PhoneBoxAgent', 'PhoneBoxHub', 'lock-watch' -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
-    Get-CimInstance Win32_Process -Filter "Name='node.exe'" -ErrorAction SilentlyContinue |
-        Where-Object { $_.CommandLine -like '*media-hub.mjs*' } |
-        ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
+    Get-Process -Name 'PhoneBoxAgent', 'PhoneBoxHub' -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
 }
 
 if ($Action -eq 'ToggleStartup') {
