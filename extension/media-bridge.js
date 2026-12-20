@@ -383,6 +383,11 @@
     setTimeout(() => sendSnapshotNow(), 900);
   }, true);
 
-  // Initial check
-  setTimeout(() => sendSnapshotNow(), 300);
+  // Initial check (+ one-shot retry for slow YouTube SPA hydration; zero idle polling on non-media tabs)
+  setTimeout(() => {
+    sendSnapshotNow();
+    if (isYouTube && !lastHasMedia && (location.pathname.startsWith('/watch') || location.pathname.startsWith('/shorts/'))) {
+      setTimeout(() => { if (!lastHasMedia) sendSnapshotNow(); }, 1500);
+    }
+  }, 300);
 })();

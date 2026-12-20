@@ -336,6 +336,17 @@ W.media = {
       const raw = basePos + dt;
       return tab.durMs > 0 ? Math.min(tab.durMs, Math.max(0, raw)) : Math.max(0, raw);
     };
+    const isIgnoredGsmtc = (g) => {
+      if (!g || g.phone) return false;
+      const id = `${g.app || ''} ${g.sourceId || ''}`.toLowerCase();
+      if (/xboxgamingoverlay|gamebar|gamingoverlay|screenclipping|snippingtool|lockapp|shellexperiencehost|searchhost|startmenuexperiencehost|nvidia\.share|geforceoverlay/i.test(id)) {
+        return true;
+      }
+      if (!g.playing && !String(g.title || '').trim() && !String(g.artist || '').trim()) {
+        return true;
+      }
+      return false;
+    };
     const getUnifiedSources = (sw) => {
       const hub = getHubData();
       const list = [];
@@ -373,8 +384,9 @@ W.media = {
       for (const k of Array.from(tabAnchor.keys())) {
         if (!seenIds.has(k)) tabAnchor.delete(k);
       }
-      const gsmtc = (!sw.swapPhone && !sw.media?.phone) ? sw.media : null;
-      if (gsmtc && !gsmtc.idle) {
+      const rawGsmtc = (!sw.swapPhone && !sw.media?.phone) ? sw.media : null;
+      const gsmtc = (rawGsmtc && !rawGsmtc.idle && !isIgnoredGsmtc(rawGsmtc)) ? rawGsmtc : null;
+      if (gsmtc) {
         const covered = new Set((hub?.activeBrowsers || []).map(normBrowserKey));
         const appKey = normBrowserKey(gsmtc.app);
         const skipRedundant = !!hub && list.length > 0 && covered.has(appKey);
@@ -883,7 +895,9 @@ W.media = {
     let scrub = null, seekTimer = 0, ariaSec = -1; // scrub: { id, ms, key } while held
     const activeTarget = (sw = resolved()) => {
       const uni = activeUnified(sw);
-      return uni?.active?.kind === 'tab' ? uni.active : sw.media;
+      if (uni?.active?.kind === 'tab') return uni.active;
+      const m = sw.media;
+      return (m && !isIgnoredGsmtc(m)) ? m : null;
     };
     const canScrub = (m = activeTarget()) => !!(m && m.durMs > 0 && m.canSeek);
     // which song a held bar belongs to: a different one underneath (next track) cancels the scrub instead of seeking it
@@ -1127,8 +1141,9 @@ W.media = {
       update(kind) {
         const sw = resolved();
         const m = sw.media;
+        const visibleGsmtc = (m && !isIgnoredGsmtc(m)) ? m : null;
         const uni = activeUnified(sw);
-        const target = uni?.active?.kind === 'tab' ? uni.active : m;
+        const target = uni?.active?.kind === 'tab' ? uni.active : visibleGsmtc;
         if (scrub && scrub.key !== trackKey(target)) endScrub(false); // the song changed under the finger
         if (kind === 'fast') {
           if (!target || scrub) return; // while the bar is held it shows the chosen time, not the song's
