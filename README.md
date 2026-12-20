@@ -1,4 +1,4 @@
-# PhoneBox Razer Control Suite v2.1
+# PhoneBox Razer Control Suite v2.1.1
 
 Biến điện thoại Android (đã tối ưu cho **Samsung Galaxy A21s — One UI 4.1**, hỗ trợ tự xoay dọc/ngang) thành **màn hình phụ theo dõi phần cứng & điều khiển media đa trình duyệt** phong cách **Razer Chroma**, đóng gói gọn như một phần mềm Windows hoàn chỉnh (không cần Node.js hay thư viện ngoài).
 
@@ -13,6 +13,10 @@ Biến điện thoại Android (đã tối ưu cho **Samsung Galaxy A21s — One
   - Hợp nhất Media Hub + Windows Lock Watcher trong **1 tiến trình C# native duy nhất** (đã loại bỏ hoàn toàn Node.js: giảm **~66 MB Private RAM**, từ `96.3 MB` xuống **`30.1 MB`**!).
   - **Khóa máy `Win + L`:** tự chuyển sang màn hình đồng hồ đen Razer xanh lá + ngày tháng + thời tiết (`26° · Trời quang`), mở khóa bật lại full dashboard ngay (không tự tối sau 15s khi đang làm việc).
   - **Zero-churn idle:** không spam ghi SSD khi không có tab media hoặc khi khóa máy; **0 timer / 0 reflow** trên các tab trình duyệt không có video/nhạc.
+- **Tối ưu LibreHardwareMonitor (`libre/LibreHardwareMonitor.config`):**
+  - Cắt từ **18 cụm phần cứng → chỉ còn 3 cụm cần thiết** (`CPU`, `RTX 4050`, `Intel UHD`): tắt quét SMART SSD, 8 card mạng, RAM SPD, Mainboard, Pin... giúp giảm RAM từ `119.2 MB` xuống **`90.3 MB` Private RAM** và tránh quét SSD liên tục.
+- **Lọc tự động phiên overlay rác của Windows:**
+  - Tự bỏ qua `Microsoft.XboxGamingOverlay` (Xbox Game Bar), `SnippingTool`, `LockApp`, `NVIDIA Overlay` và các phiên rỗng đang tạm dừng không tiêu đề.
 - **Multi-Browser Media Hub Extension v2.1.0** (`extension/`):
   - Dùng chung 1 thư mục cho **Edge, Chrome, Cốc Cốc, Brave, Opera, Vivaldi**.
   - Bảng chọn **NGUỒN PHÁT** liệt kê mọi tab & cửa sổ đang mở media + gộp app Windows (Spotify, VLC...), nút **`↗`** nhảy đúng cửa sổ tab, vuốt ngang đổi nguồn nhanh.
@@ -48,7 +52,7 @@ PhoneBoxRazer/
 3. Mở **`PhoneBoxRazer.exe`**:
    - Bấm **`Cài / Cập nhật APK lên A21s`** (cắm cáp USB bật USB Debugging).
    - Bấm **`Mở & Copy đường dẫn Extension`** → mở `edge://extensions` (hoặc Chrome/Cốc Cốc/Brave) → bật **Developer mode** → **Load unpacked** → dán đường dẫn thư mục `extension/`.
-   - Mở **Start Menu → PhoneBox Razer → LibreHardwareMonitor** (chấp nhận UAC) để đọc nhiệt độ & điện năng `W` của CPU/iGPU.
+   - Mở **Start Menu → PhoneBox Razer → LibreHardwareMonitor** (chấp nhận UAC) để đọc nhiệt độ & điện năng `W` của CPU/iGPU. *(Mẹo: trong LHM vào **Options → Run On Windows Startup** để lần sau bật máy tự chạy luôn!)*
 
 ## Gỡ cài đặt
 

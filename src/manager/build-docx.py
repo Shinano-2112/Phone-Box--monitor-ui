@@ -161,7 +161,7 @@ def build_body():
               font="Consolas", space_before=0, space_after=60)
         + w_p("Hướng dẫn Cài đặt, Sử dụng, Tinh chỉnh & Gỡ cài đặt Chi tiết",
               bold=False, size=24, color="DDF7DE", space_before=0, space_after=80)
-        + w_p(f"Phiên bản: 2.1.0   ·   Thiết bị: Samsung Galaxy A21s (One UI 4.1) + Windows Laptop   ·   Cập nhật: {now_str}",
+        + w_p(f"Phiên bản: 2.1.1   ·   Thiết bị: Samsung Galaxy A21s (One UI 4.1) + Windows Laptop   ·   Cập nhật: {now_str}",
               bold=False, size=18, color="7EF4FF", font="Consolas", space_before=0, space_after=0)
         + '</w:tc></w:tr></w:tbl>'
     )
@@ -178,11 +178,11 @@ def build_body():
     parts.append(table(
         ["Thành phần", "Vai trò chính", "Cổng / Kết nối", "Tài nguyên"],
         [
-            ["PhoneBoxRazer.exe", "Bảng điều khiển trung tâm (Control Center GUI) bật/tắt dịch vụ, tinh chỉnh, cài APK, sửa lỗi, gỡ cài đặt.", "Giao diện Desktop", "~20 MB RAM (khi mở)"],
-            ["PhoneBoxAgent.exe", "Thu thập CPU, RAM, DGPU, IGPU, mạng, ổ đĩa và đồng bộ sang điện thoại qua USB ADB reverse.", "127.0.0.1:8765 (USB)", "~70 MB RAM, <1% CPU"],
-            ["PhoneBoxHub.exe", "Hợp nhất Media Hub + bắt khóa máy Win + L trong 1 tiến trình C# native duy nhất (không cần Node.js): gom tab Chromium, thumbnail, lệnh 2 chiều & chuyển đồng hồ đen.", "127.0.0.1:8769", "~30 MB RAM, ~0% CPU"],
-            ["LibreHardwareMonitor", "Đọc cảm biến sâu: nhiệt độ CPU, công suất CPU Package/Cores (W) và điện năng iGPU Intel UHD (W).", "127.0.0.1:8085", "Chạy khay hệ thống"],
-            ["Extension v2.1.0", "Quét từng tab YouTube/Shorts/Music/FB/Twitch/SoundCloud và đồng bộ âm lượng YouTube chuẩn 1:1.", "Edge/Chrome/Cốc Cốc...", "Siêu nhẹ"],
+            ["PhoneBoxRazer.exe", "Bảng điều khiển trung tâm (Control Center GUI) bật/tắt dịch vụ, tinh chỉnh, cài APK, sửa lỗi, gỡ cài đặt.", "Giao diện Desktop", "0 MB khi đóng"],
+            ["PhoneBoxAgent.exe", "Thu thập CPU, RAM, DGPU, IGPU, mạng, ổ đĩa và đồng bộ sang điện thoại qua USB ADB reverse.", "127.0.0.1:8765 (USB)", "~90 MB RAM, <1% CPU"],
+            ["PhoneBoxHub.exe", "Hợp nhất Media Hub + bắt khóa máy Win + L trong 1 tiến trình C# native duy nhất (không cần Node.js): gom tab Chromium, thumbnail, lệnh 2 chiều & chuyển đồng hồ đen.", "127.0.0.1:8769", "~33 MB RAM, ~0% CPU"],
+            ["LibreHardwareMonitor", "Đã tối ưu CHỈ quét 3 cụm CPU + DGPU + iGPU (tắt 15 cụm thừa: SSD SMART, 8 card mạng, RAM SPD, Mainboard, Pin).", "127.0.0.1:8085", "~90 MB RAM (chạy khay)"],
+            ["Extension v2.1.0", "Quét từng tab YouTube/Shorts/Music/FB/Twitch/SoundCloud, đồng bộ âm lượng YouTube 1:1, 0 timer trên tab không media.", "Edge/Chrome/Cốc Cốc...", "~0% CPU"],
         ],
         [2100, 3938, 1900, 1700]
     ))
@@ -265,15 +265,19 @@ def build_body():
     parts.append(bullet("Cụm CPU / DGPU / IGPU / Mạng: ", "Tự rút gọn tên model nổi bật (i7-13620H, RTX 4050 Laptop, UHD), hiển thị nhiệt độ (°C) và công suất thực chính xác tới 1 chữ số thập phân (VD: 5.2/12.8 W, 0.2/12.8 W)."))
     parts.append(bullet("Bộ nhớ, VRAM & Thời gian hoạt động: ", "Hiển thị UP HH:MM:SS theo giây thực, RAM & VRAM kèm %. Chạm vào dòng VRAM để nhảy nhanh sang trang System chi tiết."))
     parts.append(bullet("Tương tác ổ đĩa (C:, D:, E:, F:): ", "Tự đổi màu cảnh báo (vàng cam khi ≥75%, đỏ khi ≥90%). Chạm nhanh mở đúng ổ đĩa trong Windows Explorer; nhấn giữ mở bảng chi tiết dung lượng trống + nút mở Cài đặt lưu trữ."))
-    parts.append(bullet("Media đa tab & đa trình duyệt: ", "Bấm nút góc phải (VD: EDGE · 1/2 ▾) để mở danh sách NGUỒN PHÁT liệt kê từng tab/cửa sổ và app Windows. Bấm ↗ để đưa đúng cửa sổ tab đó lên màn hình. Vuốt ngang trên ảnh bìa để đổi nhanh nguồn."))
+    parts.append(bullet("Media đa tab & lọc overlay rác: ", "Bấm nút góc phải (VD: EDGE · 1/2 ▾) để mở danh sách NGUỒN PHÁT liệt kê từng tab/cửa sổ và app Windows (tự lọc bỏ Microsoft.XboxGamingOverlay / Game Bar, Snipping Tool, NVIDIA Overlay và phiên rỗng đang dừng). Bấm ↗ để đưa đúng cửa sổ tab lên màn hình; vuốt ngang trên ảnh bìa để đổi nhanh nguồn."))
     parts.append(bullet("Âm lượng 2 nấc (TAB ↔ EDGE/APP): ", "Chạm vào ô nhãn cạnh thanh loa để đổi qua lại giữa TAB XX (màu xanh lá — chỉnh riêng 1 tab đang chọn) và EDGE XX / APP XX (màu xanh cyan — chỉnh riêng trình duyệt trong Windows Volume Mixer)."))
     parts.append(bullet("Màn hình khóa đồng hồ đen (Win + L): ", "Khi làm việc luôn giữ màn hình thông số. Khi ấn Win + L (hoặc Windows tự khóa/ngủ), A21s tự chuyển sang đồng hồ đen Razer xanh lá kèm ngày tháng và dòng thời tiết gọn đẹp (VD: 26° · Trời quang · TP. Hồ Chí Minh). Mở khóa máy sẽ quay lại giao diện thông số ngay."))
 
     # Chapter 6
     parts.append(h1("6. Cài đặt mới, Sửa chữa & Gỡ cài đặt hoàn toàn"))
-    parts.append(h2("6.1. Cài đặt lại hoặc sửa shortcut"))
-    parts.append(w_p("Chạy file install.cmd trong thư mục C:\\Tool\\PhoneBoxRazer (hoặc bấm nút 'Sửa / Cài lại' trong Control Center). Script sẽ tạo lại Start Menu, Startup và mục Installed Apps."))
-    parts.append(h2("6.2. Gỡ cài đặt sạch (như phần mềm Windows chuẩn)"))
+    parts.append(h2("6.1. Cài đặt lại hoặc cài sang máy mới từ GitHub"))
+    parts.append(w_p("Toàn bộ bản lưu trữ sạch được giữ tại: https://github.com/Shinano-2112/Phone-Box--monitor-ui. Khi muốn cài lại hoặc đổi máy, chỉ cần tải về (Code → Download ZIP hoặc git clone) rồi chạy install.cmd — script sẽ tự động tải PhoneBoxAgent.exe và LibreHardwareMonitor bản tối ưu, khởi tạo config.json từ mẫu Razer và đăng ký đầy đủ shortcuts."))
+    parts.append(h2("6.2. Khởi động lại máy tính & nhận diện icon khay hệ thống"))
+    parts.append(bullet("Không cần setup lại: ", "PhoneBoxAgent.exe và PhoneBoxHub.exe đã tự khởi động cùng Windows; Extension tự lưu trong trình duyệt."))
+    parts.append(bullet("Tự chạy LibreHardwareMonitor (tùy chọn 1 lần): ", "Mở LibreHardwareMonitor từ khay hệ thống → menu Options → tích Run On Windows Startup để nhiệt độ & điện năng W tự có sau mỗi lần bật máy."))
+    parts.append(bullet("Nhận diện icon khay hệ thống: ", "Biểu tượng màn hình có 3 cột xanh-tím-vàng là PhoneBoxAgent — KHÔNG nên Exit khi đang dùng A21s (chỉ Exit nếu bạn muốn ngắt kết nối hẳn). Icon con chip / bo mạch là LibreHardwareMonitor."))
+    parts.append(h2("6.3. Gỡ cài đặt sạch (như phần mềm Windows chuẩn)"))
     parts.append(bullet("Cách 1 (Settings): ", "Vào Windows Settings → Apps → Installed apps → tìm PhoneBox Razer Control Suite → Uninstall."))
     parts.append(bullet("Cách 2 (Control Center): ", "Mở PhoneBoxRazer.exe → bấm nút đỏ 'Gỡ cài đặt'."))
     parts.append(bullet("Cách 3 (Trực tiếp): ", "Chạy file uninstall.cmd trong thư mục gốc. Trình gỡ sẽ hỏi xác nhận, tùy chọn giữ lại config.json và tùy chọn gỡ APK khỏi A21s qua ADB."))
