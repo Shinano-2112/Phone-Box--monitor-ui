@@ -5,6 +5,7 @@ using System.IO;
 using System.Linq;
 using System.Net;
 using System.Net.Http;
+using System.Runtime.InteropServices;
 using System.Security.Cryptography;
 using System.Text;
 using System.Text.RegularExpressions;
@@ -128,6 +129,9 @@ internal sealed class HubServer : IDisposable
     private Dictionary<string, ExpectedPos> _lastExpectedPos = new Dictionary<string, ExpectedPos>(StringComparer.Ordinal);
 
     private volatile bool _agentOk;
+    private volatile bool _sessionLocked;
+    private volatile bool _displayOff;
+    private volatile bool _manualLock;
     private volatile bool _pcLocked;
     private bool? _lastPushedLocked;
     private int _pushingLock;
@@ -139,6 +143,81 @@ internal sealed class HubServer : IDisposable
 
     private SessionSwitchEventHandler _switchHandler;
     private PowerModeChangedEventHandler _powerHandler;
+    private PowerDisplayWatcher _displayWatcher;
+
+    private sealed class PowerDisplayWatcher : NativeWindow, IDisposable
+    {
+        private const int WM_POWERBROADCAST = 0x0218;
+        private const int PBT_POWERSETTINGCHANGE = 0x8013;
+        private const int DEVICE_NOTIFY_WINDOW_HANDLE = 0x00000000;
+        private static readonly Guid GUID_CONSOLE_DISPLAY_STATE = new Guid("6FE69556-704A-47A0-8F24-C28D936FDA47");
+
+        [StructLayout(LayoutKind.Sequential)]
+        private struct POWERBROADCAST_SETTING_HEADER
+        {
+            public Guid PowerSetting;
+            public uint DataLength;
+        }
+
+        [DllImport("user32.dll", SetLastError = true)]
+        private static extern IntPtr RegisterPowerSettingNotification(IntPtr hRecipient, ref Guid PowerSettingGuid, int Flags);
+
+        [DllImport("user32.dll", SetLastError = true)]
+        private static extern bool UnregisterPowerSettingNotification(IntPtr Handle);
+
+        private readonly Action<bool> _onDisplayOffChanged;
+        private IntPtr _regHandle;
+        private volatile int _lastState = -1;
+
+        public bool IsRegistered { get { return _regHandle != IntPtr.Zero; } }
+        public int LastDisplayState { get { return _lastState; } }
+
+        public PowerDisplayWatcher(Action<bool> onDisplayOffChanged)
+        {
+            _onDisplayOffChanged = onDisplayOffChanged;
+            CreateHandle(new CreateParams());
+            Guid g = GUID_CONSOLE_DISPLAY_STATE;
+            _regHandle = RegisterPowerSettingNotification(Handle, ref g, DEVICE_NOTIFY_WINDOW_HANDLE);
+        }
+
+        protected override void WndProc(ref Message m)
+        {
+            if (m.Msg == WM_POWERBROADCAST && m.WParam.ToInt32() == PBT_POWERSETTINGCHANGE && m.LParam != IntPtr.Zero)
+            {
+                try
+                {
+                    POWERBROADCAST_SETTING_HEADER hdr = (POWERBROADCAST_SETTING_HEADER)Marshal.PtrToStructure(m.LParam, typeof(POWERBROADCAST_SETTING_HEADER));
+                    if (hdr.PowerSetting == GUID_CONSOLE_DISPLAY_STATE && hdr.DataLength >= 4)
+                    {
+                        int state = Marshal.ReadInt32(m.LParam, 20);
+                        _lastState = state;
+                        if (state == 0) _onDisplayOffChanged(true);
+                        else if (state == 1) _onDisplayOffChanged(false);
+                    }
+                }
+                catch { }
+            }
+            base.WndProc(ref m);
+        }
+
+        public void Dispose()
+        {
+            try
+            {
+                if (_regHandle != IntPtr.Zero)
+                {
+                    UnregisterPowerSettingNotification(_regHandle);
+                    _regHandle = IntPtr.Zero;
+                }
+            }
+            catch { }
+            try
+            {
+                if (Handle != IntPtr.Zero) DestroyHandle();
+            }
+            catch { }
+        }
+    }
 
     public HubServer()
     {
@@ -159,18 +238,28 @@ internal sealed class HubServer : IDisposable
     {
         _switchHandler = (s, e) =>
         {
-            if (e.Reason == SessionSwitchReason.SessionLock) SetPcLocked(true);
-            else if (e.Reason == SessionSwitchReason.SessionUnlock) SetPcLocked(false);
+            if (e.Reason == SessionSwitchReason.SessionLock) SetSessionLocked(true);
+            else if (e.Reason == SessionSwitchReason.SessionUnlock)
+            {
+                _sessionLocked = false;
+                _displayOff = false;
+                UpdateEffectiveLock(false);
+            }
         };
         _powerHandler = (s, e) =>
         {
-            if (e.Mode == PowerModes.Suspend) SetPcLocked(true);
-            else if (e.Mode == PowerModes.Resume) SetPcLocked(IsLogonUiRunning());
+            if (e.Mode == PowerModes.Suspend) SetSessionLocked(true);
+            else if (e.Mode == PowerModes.Resume) SetSessionLocked(IsLogonUiRunning());
         };
         SystemEvents.SessionSwitch += _switchHandler;
         SystemEvents.PowerModeChanged += _powerHandler;
 
-        _pcLocked = IsLogonUiRunning();
+        _sessionLocked = IsLogonUiRunning();
+        _displayOff = false;
+        _manualLock = false;
+        _pcLocked = _sessionLocked;
+
+        _displayWatcher = new PowerDisplayWatcher(SetDisplayOff);
 
         _listener.Prefixes.Add(string.Format("http://{0}:{1}/", Host, Port));
         _listener.Start();
@@ -178,7 +267,7 @@ internal sealed class HubServer : IDisposable
         Task.Run(() => AcceptLoopAsync(_cts.Token));
         Task.Run(() => MaintenanceLoopAsync(_cts.Token));
         Task.Run(() => CommandPollLoopAsync(_cts.Token));
-        Task.Run(() => PushPcLockedAsync(_pcLocked));
+        Task.Run(() => PushPcLockedAsync());
     }
 
     public void Dispose()
@@ -191,32 +280,55 @@ internal sealed class HubServer : IDisposable
             if (_powerHandler != null) SystemEvents.PowerModeChanged -= _powerHandler;
         }
         catch { }
+        try
+        {
+            if (_displayWatcher != null)
+            {
+                _displayWatcher.Dispose();
+                _displayWatcher = null;
+            }
+        }
+        catch { }
         try { _listener.Stop(); _listener.Close(); } catch { }
         try { _http.Dispose(); } catch { }
         try { _cts.Dispose(); } catch { }
     }
 
-    private void SetPcLocked(bool locked)
+    private void SetSessionLocked(bool locked)
     {
-        _pcLocked = locked;
-        bool needPush;
-        lock (_lock) needPush = !_lastPushedLocked.HasValue || _lastPushedLocked.Value != locked;
-        if (needPush) Task.Run(() => PushPcLockedAsync(locked));
+        _sessionLocked = locked;
+        UpdateEffectiveLock(false);
     }
 
-    private async Task PushPcLockedAsync(bool locked)
+    private void SetDisplayOff(bool off)
+    {
+        _displayOff = off;
+        UpdateEffectiveLock(false);
+    }
+
+    private void UpdateEffectiveLock(bool forcePush)
+    {
+        bool effective = _sessionLocked || _displayOff || _manualLock;
+        _pcLocked = effective;
+        bool needPush;
+        lock (_lock) needPush = forcePush || !_lastPushedLocked.HasValue || _lastPushedLocked.Value != effective;
+        if (needPush) Task.Run(() => PushPcLockedAsync());
+    }
+
+    private async Task PushPcLockedAsync()
     {
         if (Interlocked.Exchange(ref _pushingLock, 1) == 1) return;
+        bool target = _pcLocked;
         try
         {
-            string body = "{\"locked\":" + (locked ? "true" : "false") + ",\"at\":" + NowMs() + "}";
+            string body = "{\"locked\":" + (target ? "true" : "false") + ",\"at\":" + NowMs() + "}";
             using (var content = new StringContent(body, Encoding.UTF8, "application/json"))
             using (var resp = await _http.PostAsync(AgentBase + "/api/push/pc_locked", content).ConfigureAwait(false))
             {
                 if (resp.IsSuccessStatusCode)
                 {
                     _agentOk = true;
-                    lock (_lock) _lastPushedLocked = locked;
+                    lock (_lock) _lastPushedLocked = target;
                 }
                 else
                 {
@@ -231,6 +343,12 @@ internal sealed class HubServer : IDisposable
         finally
         {
             Interlocked.Exchange(ref _pushingLock, 0);
+            bool needFollowUp;
+            lock (_lock) needFollowUp = _agentOk && _disposed == 0 && (!_lastPushedLocked.HasValue || _lastPushedLocked.Value != _pcLocked);
+            if (needFollowUp)
+            {
+                var _ = Task.Run(() => PushPcLockedAsync());
+            }
         }
     }
 
@@ -324,7 +442,11 @@ internal sealed class HubServer : IDisposable
                 tabCount,
                 agentOk = _agentOk,
                 pcLocked = _pcLocked,
+                sessionLocked = _sessionLocked,
+                displayOff = _displayOff,
                 lockWatchAlive = true,
+                displayWatchAlive = (_displayWatcher != null && _displayWatcher.IsRegistered),
+                displayState = (_displayWatcher != null ? _displayWatcher.LastDisplayState : -1),
                 lastPushAt = _lastPushAt
             }, origin);
             return;
@@ -341,11 +463,19 @@ internal sealed class HubServer : IDisposable
             {
                 var body = await ReadJsonDictAsync(req, 16 * 1024).ConfigureAwait(false);
                 bool locked = body != null && body.ContainsKey("locked") && Convert.ToBoolean(body["locked"]);
-                _pcLocked = locked;
-                await PushPcLockedAsync(locked).ConfigureAwait(false);
+                _manualLock = locked;
+                _pcLocked = _sessionLocked || _displayOff || _manualLock;
+                await PushPcLockedAsync().ConfigureAwait(false);
                 bool? pushed;
                 lock (_lock) pushed = _lastPushedLocked;
-                SendJson(res, 200, new { ok = true, pcLocked = _pcLocked, lastPushedLocked = pushed }, origin);
+                SendJson(res, 200, new
+                {
+                    ok = true,
+                    pcLocked = _pcLocked,
+                    sessionLocked = _sessionLocked,
+                    displayOff = _displayOff,
+                    lastPushedLocked = pushed
+                }, origin);
             }
             catch (Exception ex)
             {
@@ -941,7 +1071,7 @@ internal sealed class HubServer : IDisposable
                 tabCount = _browsers.Values.Sum(b => b.Tabs.Count);
             }
 
-            if (needLockRetry) await PushPcLockedAsync(targetLock).ConfigureAwait(false);
+            if (needLockRetry) await PushPcLockedAsync().ConfigureAwait(false);
             if (changed || (tabCount > 0 && !_pcLocked && now - _lastPushAt >= HeartbeatPushMs))
                 await DoPushAsync(changed).ConfigureAwait(false);
         }

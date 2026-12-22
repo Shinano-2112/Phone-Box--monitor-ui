@@ -1,4 +1,4 @@
-# PhoneBox Razer Control Suite v2.1.2
+# PhoneBox Razer Control Suite v2.1.3
 
 Biến điện thoại Android (đã tối ưu cho **Samsung Galaxy A21s — One UI 4.1**, hỗ trợ tự xoay dọc/ngang) thành **màn hình phụ theo dõi phần cứng & điều khiển media đa trình duyệt** phong cách **Razer Chroma**, đóng gói gọn như một phần mềm Windows hoàn chỉnh (không cần Node.js hay thư viện ngoài).
 
@@ -11,7 +11,7 @@ Biến điện thoại Android (đã tối ưu cho **Samsung Galaxy A21s — One
   - **Ổ đĩa tương tác (`C:/D:/E:/F:`):** tự đổi màu cảnh báo (`≥75%` vàng cam, `≥90%` đỏ), chạm mở Windows Explorer, nhấn giữ mở bảng chi tiết dung lượng trống + Storage Sense.
 - **Native Hub hợp nhất siêu nhẹ (`PhoneBoxHub.exe`):**
   - Hợp nhất Media Hub + Windows Lock Watcher trong **1 tiến trình C# native duy nhất** (đã loại bỏ hoàn toàn Node.js: giảm **~66 MB Private RAM**, từ `96.3 MB` xuống **`30.1 MB`**!).
-  - **Khóa máy `Win + L`:** tự chuyển sang màn hình đồng hồ đen Razer xanh lá + ngày tháng + thời tiết (`26° · Trời quang`), mở khóa bật lại full dashboard ngay (không tự tối sau 15s khi đang làm việc).
+  - **Khóa máy `Win + L` & Tự tắt màn hình hệ thống:** tự chuyển sang màn hình đồng hồ đen Razer xanh lá + ngày tháng + thời tiết (`26° · Trời quang`) khi khóa máy, Sleep **hoặc** khi Windows tắt toàn bộ màn hình (`GUID_CONSOLE_DISPLAY_STATE` — an toàn cho setup nhiều màn hình, không chuyển nhầm khi tắt riêng 1 màn phụ). Mở khóa / bật lại màn hình bật full dashboard ngay.
   - **Zero-churn idle:** không spam ghi SSD khi không có tab media hoặc khi khóa máy; **0 timer / 0 reflow** trên các tab trình duyệt không có video/nhạc.
 - **PC Agent `v0.12.0` + Khóa cập nhật tự động:**
   - Nâng riêng `PhoneBoxAgent.exe` trên PC lên **`v0.12.0`** (~80 MB Private RAM, hỗ trợ cơ chế đọc quota Antigravity mới và tối ưu stream nhẹ CPU hơn).
@@ -35,6 +35,7 @@ PhoneBoxRazer/
 ├── PhoneBoxRazer.exe                 # Bảng điều khiển trung tâm (WinForms Razer dark UI)
 ├── install.cmd                       # Cài đặt / tự tải binary gốc nếu mới clone / tạo shortcuts
 ├── uninstall.cmd                     # Gỡ cài đặt sạch toàn bộ hệ thống
+├── LICENSE                           # Giấy phép MIT (ghi công PhoneBox gốc)
 ├── src/
 │   ├── agent/                        # (gitignore) PhoneBoxAgent.exe — tự tải bằng download-deps.ps1
 │   ├── hub/PhoneBoxHub.cs|.exe       # Native HTTP Media Hub + Windows SessionLock Watcher
@@ -64,3 +65,10 @@ PhoneBoxRazer/
 ## Bảo mật
 
 Repo này **không** chứa token LAN/Webhook, serial thiết bị USB (`config.backup.json` được gitignore) hay binary gốc 190 MB (`PhoneBoxAgent.exe`).
+
+## Ghi công, Giấy phép & Miễn trừ (Credits, License & Disclaimer)
+
+- **PhoneBox gốc:** [ersinkoc/phonebox](https://github.com/ersinkoc/phonebox) — Copyright (c) 2026 Ersin KOÇ (**MIT License**), nền tảng cho `PhoneBoxAgent` và app Android tùy biến trong `apk/`.
+- **LibreHardwareMonitor:** [LibreHardwareMonitor/LibreHardwareMonitor](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor) (**MPL-2.0**) — không đóng gói binary trong repo này, chỉ tự tải bản phát hành chính thức qua `src/manager/download-deps.ps1`.
+- **Giấy phép dự án:** phát hành theo **MIT License** (xem chi tiết tại [LICENSE](LICENSE)).
+- **Miễn trừ nhãn hiệu (Trademark Disclaimer):** *Razer* và *Razer Chroma* là nhãn hiệu đã đăng ký của Razer Inc. Đây là dự án cá nhân phi thương mại chỉ lấy cảm hứng từ phong cách phối màu xanh neon, không sử dụng logo chính thức của Razer và không liên kết hay được bảo trợ bởi Razer Inc.

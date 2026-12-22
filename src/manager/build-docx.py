@@ -161,7 +161,7 @@ def build_body():
               font="Consolas", space_before=0, space_after=60)
         + w_p("Hướng dẫn Cài đặt, Sử dụng, Tinh chỉnh & Gỡ cài đặt Chi tiết",
               bold=False, size=24, color="DDF7DE", space_before=0, space_after=80)
-        + w_p(f"Phiên bản: 2.1.2   ·   Thiết bị: Samsung Galaxy A21s (One UI 4.1) + Windows Laptop   ·   Cập nhật: {now_str}",
+        + w_p(f"Phiên bản: 2.1.3   ·   Thiết bị: Samsung Galaxy A21s (One UI 4.1) + Windows Laptop   ·   Cập nhật: {now_str}",
               bold=False, size=18, color="7EF4FF", font="Consolas", space_before=0, space_after=0)
         + '</w:tc></w:tr></w:tbl>'
     )
@@ -180,7 +180,7 @@ def build_body():
         [
             ["PhoneBoxRazer.exe", "Bảng điều khiển trung tâm (Control Center GUI) bật/tắt dịch vụ, tinh chỉnh, cài APK, sửa lỗi, gỡ cài đặt.", "Giao diện Desktop", "0 MB khi đóng"],
             ["PhoneBoxAgent.exe (v0.12.0)", "Thu thập CPU, RAM, DGPU, IGPU, mạng, ổ đĩa, quota Antigravity mới và đồng bộ qua USB ADB reverse (đã khóa auto-update để bảo vệ APK Razer).", "127.0.0.1:8765 (USB)", "~80 MB RAM, <1% CPU"],
-            ["PhoneBoxHub.exe", "Hợp nhất Media Hub + bắt khóa máy Win + L trong 1 tiến trình C# native duy nhất (không cần Node.js): gom tab Chromium, thumbnail, lệnh 2 chiều & chuyển đồng hồ đen.", "127.0.0.1:8769", "~33 MB RAM, ~0% CPU"],
+            ["PhoneBoxHub.exe", "Hợp nhất Media Hub + bắt khóa máy Win + L & tắt màn hình hệ thống (GUID_CONSOLE_DISPLAY_STATE) trong 1 tiến trình C# native duy nhất.", "127.0.0.1:8769", "~33 MB RAM, ~0% CPU"],
             ["LibreHardwareMonitor", "Đã tối ưu CHỈ quét 3 cụm CPU + DGPU + iGPU (tắt 15 cụm thừa: SSD SMART, 8 card mạng, RAM SPD, Mainboard, Pin).", "127.0.0.1:8085", "~90 MB RAM (chạy khay)"],
             ["Extension v2.1.0", "Quét từng tab YouTube/Shorts/Music/FB/Twitch/SoundCloud, đồng bộ âm lượng YouTube 1:1, 0 timer trên tab không media.", "Edge/Chrome/Cốc Cốc...", "~0% CPU"],
         ],
@@ -267,7 +267,7 @@ def build_body():
     parts.append(bullet("Tương tác ổ đĩa (C:, D:, E:, F:): ", "Tự đổi màu cảnh báo (vàng cam khi ≥75%, đỏ khi ≥90%). Chạm nhanh mở đúng ổ đĩa trong Windows Explorer; nhấn giữ mở bảng chi tiết dung lượng trống + nút mở Cài đặt lưu trữ."))
     parts.append(bullet("Media đa tab & lọc overlay rác: ", "Bấm nút góc phải (VD: EDGE · 1/2 ▾) để mở danh sách NGUỒN PHÁT liệt kê từng tab/cửa sổ và app Windows (tự lọc bỏ Microsoft.XboxGamingOverlay / Game Bar, Snipping Tool, NVIDIA Overlay và phiên rỗng đang dừng). Bấm ↗ để đưa đúng cửa sổ tab lên màn hình; vuốt ngang trên ảnh bìa để đổi nhanh nguồn."))
     parts.append(bullet("Âm lượng 2 nấc (TAB ↔ EDGE/APP): ", "Chạm vào ô nhãn cạnh thanh loa để đổi qua lại giữa TAB XX (màu xanh lá — chỉnh riêng 1 tab đang chọn) và EDGE XX / APP XX (màu xanh cyan — chỉnh riêng trình duyệt trong Windows Volume Mixer)."))
-    parts.append(bullet("Màn hình khóa đồng hồ đen (Win + L): ", "Khi làm việc luôn giữ màn hình thông số. Khi ấn Win + L (hoặc Windows tự khóa/ngủ), A21s tự chuyển sang đồng hồ đen Razer xanh lá kèm ngày tháng và dòng thời tiết gọn đẹp (VD: 26° · Trời quang · TP. Hồ Chí Minh). Mở khóa máy sẽ quay lại giao diện thông số ngay."))
+    parts.append(bullet("Màn hình khóa đồng hồ đen (Win + L / Tắt màn hình): ", "Khi làm việc luôn giữ màn hình thông số. Khi ấn Win + L, máy Sleep/tự khóa, hoặc Windows tự tắt toàn bộ màn hình (GUID_CONSOLE_DISPLAY_STATE — an toàn cho setup 2+ màn hình, không nhầm khi tắt 1 màn phụ), A21s tự chuyển sang đồng hồ đen Razer xanh lá kèm ngày tháng và dòng thời tiết gọn đẹp (VD: 26° · Trời quang · TP. Hồ Chí Minh). Mở khóa hoặc bật sáng màn hình sẽ quay lại giao diện thông số ngay."))
 
     # Chapter 6
     parts.append(h1("6. Cài đặt mới, Sửa chữa & Gỡ cài đặt hoàn toàn"))
@@ -299,6 +299,12 @@ def build_body():
         ],
         [2700, 3000, 3938]
     ))
+
+    parts.append(h1("8. Ghi công, Giấy phép & Miễn trừ"))
+    parts.append(bullet("PhoneBox gốc (MIT License): ", "https://github.com/ersinkoc/phonebox — Copyright (c) 2026 Ersin KOÇ. Nền tảng cho PhoneBoxAgent và ứng dụng Android tùy biến."))
+    parts.append(bullet("LibreHardwareMonitor (MPL-2.0): ", "https://github.com/LibreHardwareMonitor/LibreHardwareMonitor. Binary được tải trực tiếp từ GitHub chính thức qua download-deps.ps1."))
+    parts.append(bullet("Giấy phép & phần tùy biến: ", "Phát hành theo MIT License (xem file LICENSE ở thư mục gốc)."))
+    parts.append(bullet("Miễn trừ nhãn hiệu: ", "Razer và Razer Chroma là nhãn hiệu đã đăng ký của Razer Inc. Dự án cá nhân phi thương mại chỉ lấy cảm hứng phối màu xanh neon, không sử dụng logo Razer và không liên kết với Razer Inc."))
 
     parts.append(w_p(
         "Chúc bạn có góc setup gaming gọn gàng, đẹp mắt và mượt mà cùng PhoneBox Razer Control Suite!",
@@ -352,7 +358,7 @@ CORE_XML = f'''<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
   xmlns:dc="http://purl.org/dc/elements/1.1/"
   xmlns:dcterms="http://purl.org/dc/terms/"
   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-  <dc:title>Hướng dẫn sử dụng PhoneBox Razer Control Suite v2.1.2</dc:title>
+  <dc:title>Hướng dẫn sử dụng PhoneBox Razer Control Suite v2.1.3</dc:title>
   <dc:creator>PhoneBox Razer Custom</dc:creator>
   <dcterms:created xsi:type="dcterms:W3CDTF">{created_iso}</dcterms:created>
   <dcterms:modified xsi:type="dcterms:W3CDTF">{created_iso}</dcterms:modified>
