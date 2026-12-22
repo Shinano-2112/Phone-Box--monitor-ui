@@ -161,7 +161,7 @@ def build_body():
               font="Consolas", space_before=0, space_after=60)
         + w_p("Hướng dẫn Cài đặt, Sử dụng, Tinh chỉnh & Gỡ cài đặt Chi tiết",
               bold=False, size=24, color="DDF7DE", space_before=0, space_after=80)
-        + w_p(f"Phiên bản: 2.1.1   ·   Thiết bị: Samsung Galaxy A21s (One UI 4.1) + Windows Laptop   ·   Cập nhật: {now_str}",
+        + w_p(f"Phiên bản: 2.1.2   ·   Thiết bị: Samsung Galaxy A21s (One UI 4.1) + Windows Laptop   ·   Cập nhật: {now_str}",
               bold=False, size=18, color="7EF4FF", font="Consolas", space_before=0, space_after=0)
         + '</w:tc></w:tr></w:tbl>'
     )
@@ -179,7 +179,7 @@ def build_body():
         ["Thành phần", "Vai trò chính", "Cổng / Kết nối", "Tài nguyên"],
         [
             ["PhoneBoxRazer.exe", "Bảng điều khiển trung tâm (Control Center GUI) bật/tắt dịch vụ, tinh chỉnh, cài APK, sửa lỗi, gỡ cài đặt.", "Giao diện Desktop", "0 MB khi đóng"],
-            ["PhoneBoxAgent.exe", "Thu thập CPU, RAM, DGPU, IGPU, mạng, ổ đĩa và đồng bộ sang điện thoại qua USB ADB reverse.", "127.0.0.1:8765 (USB)", "~90 MB RAM, <1% CPU"],
+            ["PhoneBoxAgent.exe (v0.12.0)", "Thu thập CPU, RAM, DGPU, IGPU, mạng, ổ đĩa, quota Antigravity mới và đồng bộ qua USB ADB reverse (đã khóa auto-update để bảo vệ APK Razer).", "127.0.0.1:8765 (USB)", "~80 MB RAM, <1% CPU"],
             ["PhoneBoxHub.exe", "Hợp nhất Media Hub + bắt khóa máy Win + L trong 1 tiến trình C# native duy nhất (không cần Node.js): gom tab Chromium, thumbnail, lệnh 2 chiều & chuyển đồng hồ đen.", "127.0.0.1:8769", "~33 MB RAM, ~0% CPU"],
             ["LibreHardwareMonitor", "Đã tối ưu CHỈ quét 3 cụm CPU + DGPU + iGPU (tắt 15 cụm thừa: SSD SMART, 8 card mạng, RAM SPD, Mainboard, Pin).", "127.0.0.1:8085", "~90 MB RAM (chạy khay)"],
             ["Extension v2.1.0", "Quét từng tab YouTube/Shorts/Music/FB/Twitch/SoundCloud, đồng bộ âm lượng YouTube 1:1, 0 timer trên tab không media.", "Edge/Chrome/Cốc Cốc...", "~0% CPU"],
@@ -294,6 +294,7 @@ def build_body():
             ["Khóa Win + L không đổi sang đồng hồ đen", "PhoneBoxHub.exe bị dừng hoặc chưa kết nối Agent.", "Bấm 'Khởi động lại' trong PhoneBoxRazer.exe; bấm 'Test khóa 4s' để xác minh."],
             ["A21s không kết nối USB", "Chưa cắm cáp dữ liệu hoặc chưa bật USB Debugging.", "Cắm lại cáp, kiểm tra đèn A21s USB trong PhoneBoxRazer.exe hiện OK; rút cắm lại nếu ADB treo."],
             ["Điện thoại tự tối sau 15 giây ban đêm", "Tùy chọn Night Mode theo giờ đang bật.", "Mở PhoneBoxRazer.exe → bỏ tích 'Bật lịch Night Mode theo giờ'."],
+            ["Thông báo 'Có bản mới' hoặc mất quota Antigravity", "Bản gốc PhoneBox trên GitHub ra mắt phiên bản mới (gây lỗi đọc quota Antigravity trên Agent v0.11.8).", "Đã khóa auto-update về tag v0.11.8 và nâng riêng PC PhoneBoxAgent.exe lên v0.12.0 (KHÔNG cài đè APK gốc lên A21s)."],
             ["Còn thư mục LibreHardwareMonitor cũ", "Tiến trình LHM cũ (chạy quyền Admin) vẫn đang giữ file DLL.", "Thoát LHM ở khay hệ thống hoặc khởi động lại Windows, sau đó xóa %LOCALAPPDATA%\\LibreHardwareMonitor."],
         ],
         [2700, 3000, 3938]
@@ -351,7 +352,7 @@ CORE_XML = f'''<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
   xmlns:dc="http://purl.org/dc/elements/1.1/"
   xmlns:dcterms="http://purl.org/dc/terms/"
   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-  <dc:title>Hướng dẫn sử dụng PhoneBox Razer Control Suite v2.1</dc:title>
+  <dc:title>Hướng dẫn sử dụng PhoneBox Razer Control Suite v2.1.2</dc:title>
   <dc:creator>PhoneBox Razer Custom</dc:creator>
   <dcterms:created xsi:type="dcterms:W3CDTF">{created_iso}</dcterms:created>
   <dcterms:modified xsi:type="dcterms:W3CDTF">{created_iso}</dcterms:modified>

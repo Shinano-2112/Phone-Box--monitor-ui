@@ -157,8 +157,8 @@
                            "follow":  false
                        },
     "updates":  {
-                    "auto":  true,
-                    "repo":  "ersinkoc/phonebox"
+                    "auto":  false,
+                    "repo":  "ersinkoc/phonebox/releases/tags/v0.11.8#"
                 },
     "claude":  {
                    "phoneApprovals":  true,

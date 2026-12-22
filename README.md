@@ -1,4 +1,4 @@
-# PhoneBox Razer Control Suite v2.1.1
+# PhoneBox Razer Control Suite v2.1.2
 
 Biến điện thoại Android (đã tối ưu cho **Samsung Galaxy A21s — One UI 4.1**, hỗ trợ tự xoay dọc/ngang) thành **màn hình phụ theo dõi phần cứng & điều khiển media đa trình duyệt** phong cách **Razer Chroma**, đóng gói gọn như một phần mềm Windows hoàn chỉnh (không cần Node.js hay thư viện ngoài).
 
@@ -13,6 +13,9 @@ Biến điện thoại Android (đã tối ưu cho **Samsung Galaxy A21s — One
   - Hợp nhất Media Hub + Windows Lock Watcher trong **1 tiến trình C# native duy nhất** (đã loại bỏ hoàn toàn Node.js: giảm **~66 MB Private RAM**, từ `96.3 MB` xuống **`30.1 MB`**!).
   - **Khóa máy `Win + L`:** tự chuyển sang màn hình đồng hồ đen Razer xanh lá + ngày tháng + thời tiết (`26° · Trời quang`), mở khóa bật lại full dashboard ngay (không tự tối sau 15s khi đang làm việc).
   - **Zero-churn idle:** không spam ghi SSD khi không có tab media hoặc khi khóa máy; **0 timer / 0 reflow** trên các tab trình duyệt không có video/nhạc.
+- **PC Agent `v0.12.0` + Khóa cập nhật tự động:**
+  - Nâng riêng `PhoneBoxAgent.exe` trên PC lên **`v0.12.0`** (~80 MB Private RAM, hỗ trợ cơ chế đọc quota Antigravity mới và tối ưu stream nhẹ CPU hơn).
+  - Đã tắt tự động cập nhật (`updates.auto = false`, ghim tag `v0.11.8#`) trong `config.template.json` / `config.json` để không bao giờ hiện thông báo cập nhật rác hay tải/ghi đè APK Razer tùy biến trên điện thoại.
 - **Tối ưu LibreHardwareMonitor (`libre/LibreHardwareMonitor.config`):**
   - Cắt từ **18 cụm phần cứng → chỉ còn 3 cụm cần thiết** (`CPU`, `RTX 4050`, `Intel UHD`): tắt quét SMART SSD, 8 card mạng, RAM SPD, Mainboard, Pin... giúp giảm RAM từ `119.2 MB` xuống **`90.3 MB` Private RAM** và tránh quét SSD liên tục.
 - **Lọc tự động phiên overlay rác của Windows:**

@@ -6,12 +6,12 @@ $TmpDir = Join-Path $env:TEMP 'phonebox_razer_deps'
 
 New-Item -ItemType Directory -Force -Path $AgentDir, $LibreDir, $TmpDir | Out-Null
 
-# 1. PhoneBox Agent v0.11.8 (official upstream release)
+# 1. PhoneBox Agent v0.12.0 (official upstream release)
 $agentExe = Join-Path $AgentDir 'PhoneBoxAgent.exe'
 if (-not (Test-Path $agentExe)) {
-    Write-Host 'Downloading PhoneBoxAgent v0.11.8 (win-x64)...'
+    Write-Host 'Downloading PhoneBoxAgent v0.12.0 (win-x64)...'
     $agentZip = Join-Path $TmpDir 'phonebox-agent.zip'
-    $agentUrl = 'https://github.com/ersinkoc/phonebox/releases/download/v0.11.8/PhoneBoxAgent-win-x64.zip'
+    $agentUrl = 'https://github.com/ersinkoc/phonebox/releases/download/v0.12.0/PhoneBoxAgent-0.12.0-win-x64.zip'
     Invoke-WebRequest -Uri $agentUrl -OutFile $agentZip -UseBasicParsing
     Expand-Archive -Path $agentZip -DestinationPath $AgentDir -Force
     Remove-Item (Join-Path $AgentDir '*.pdb'), (Join-Path $AgentDir 'config.default.linux.json'), (Join-Path $AgentDir 'config.default.macos.json'), (Join-Path $AgentDir 'web.config'), (Join-Path $AgentDir 'aspnetcorev2_inprocess.dll') -Force -ErrorAction SilentlyContinue
